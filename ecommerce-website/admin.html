@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bag Store - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ========== LOGIN SCREEN ========== -->
+<div id="login-screen">
+    <div class="login-box">
+        <div class="login-logo">
+            <span>BAG STORE</span>
+            <small>Admin Portal</small>
+        </div>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username" />
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password" />
+        </div>
+        <button class="login-btn" onclick="doLogin()">Sign In</button>
+        <div class="login-error" id="login-error">Invalid username or password</div>
+        <div class="login-hint">Username: <b>admin</b> &nbsp;|&nbsp; Password: <b>admin123</b></div>
+    </div>
+</div>
+
+<!-- ========== ADMIN PANEL ========== -->
+<div id="admin-panel">
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <span>BAG STORE</span>
+                <small>Admin Panel</small>
+            </div>
+            <div class="sidebar-nav">
+                <div class="nav-section">Main</div>
+                <div class="nav-item active" onclick="showPage('dashboard', this)">
+                    <span class="icon">&#128202;</span> Dashboard
+                </div>
+                <div class="nav-section">Catalog</div>
+                <div class="nav-item" onclick="showPage('products', this)">
+                    <span class="icon">&#128092;</span> Products
+                </div>
+                <div class="nav-item" onclick="showPage('orders', this)">
+                    <span class="icon">&#128230;</span> Orders
+                </div>
+                <div class="nav-section">Customers</div>
+                <div class="nav-item" onclick="showPage('customers', this)">
+                    <span class="icon">&#128101;</span> Customers
+                </div>
+                <div class="nav-section">Store</div>
+                <div class="nav-item" onclick="showPage('settings', this)">
+                    <span class="icon">&#9881;</span> Settings
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="admin-info">
+                    <div class="avatar">A</div>
+                    <div>
+                        <div class="admin-name">Admin</div>
+                        <div class="admin-role">Super Admin</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="doLogout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="page-title" id="page-title">Dashboard</div>
+                <div class="top-bar-right">
+                    <span class="badge-notif">3 New Orders</span>
+                    <span class="date-info" id="cur-date"></span>
+                </div>
+            </div>
+
+            <div class="content-area">
+
+                <!-- ===== DASHBOARD PAGE ===== -->
+                <div class="page active" id="page-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card gold">
+                            <div class="stat-label">Total Revenue</div>
+                            <div class="stat-value">$12,480</div>
+                            <div class="stat-sub">+18% this month</div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-label">Total Orders</div>
+                            <div class="stat-value">247</div>
+                            <div class="stat-sub">+12 today</div>
+                        </div>
+                        <div class="stat-card blue">
+                            <div class="stat-label">Products</div>
+                            <div class="stat-value">45</div>
+                            <div class="stat-sub">3 low stock</div>
+                        </div>
+                        <div class="stat-card red">
+                            <div class="stat-label">Customers</div>
+                            <div class="stat-value">1,084</div>
+                            <div class="stat-sub">+54 this week</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-row">
+                        <div class="chart-box">
+                            <h4>Monthly Sales (2026)</h4>
+                            <div class="bar-chart">
+                                <div class="bar-wrap"><div class="bar" style="height:55px"></div><div class="bar-label">Jan</div></div>
+                                <div class="bar-wrap"><div class="bar" style="height:72px"></div><div class="bar-label">Feb</div></div>
+                                <div class="bar-wrap"><div class="bar" style="height:60px"></div><div class="bar-label">Mar</div></div>
+                                <div class="bar-wrap"><div class="bar" style="height:85px; background:#bc8a5f"></div><div class="bar-label">Apr</div></div>
+                                <div class="bar-wrap"><div class="bar" style="height:40px"></div><div class="bar-label">May</div></div>
+                                <div class="bar-wrap"><div class="bar" style="height:65px"></div><div class="bar-label">Jun</div></div>
+                            </div>
+                        </div>
+                        <div class="chart-box">
+                            <h4>Sales by Category</h4>
+                            <div class="donut-wrap">
+                                <div class="donut-item">
+                                    <div class="donut-dot" style="background:#d4a373"></div>
+                                    <div class="donut-name">Women's Bags</div>
+                                    <div class="donut-bar-bg"><div class="donut-bar-fill" style="width:52%; background:#d4a373"></div></div>
+                                    <div class="donut-pct">52%</div>
+                                </div>
+                                <div class="donut-item">
+                                    <div class="donut-dot" style="background:#1a1a1a"></div>
+                                    <div class="donut-name">Men's Wallets</div>
+                                    <div class="donut-bar-bg"><div class="donut-bar-fill" style="width:32%; background:#1a1a1a"></div></div>
+                                    <div class="donut-pct">32%</div>
+                                </div>
+                                <div class="donut-item">
+                                    <div class="donut-dot" style="background:#bc8a5f"></div>
+                                    <div class="donut-name">Kids</div>
+                                    <div class="donut-bar-bg"><div class="donut-bar-fill" style="width:16%; background:#bc8a5f"></div></div>
+                                    <div class="donut-pct">16%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3>Recent Orders</h3>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>#1042</td><td>Ayesha K.</td><td>Velvet Evening Bag</td><td>$200.00</td><td><span class="status-pill order-status-paid">Paid</span></td></tr>
+                                <tr><td>#1041</td><td>Bilal A.</td><td>Classic Brown Bifold</td><td>$45.00</td><td><span class="status-pill order-status-shipped">Shipped</span></td></tr>
+                                <tr><td>#1040</td><td>Sara M.</td><td>Luxury Clutch</td><td>$60.00</td><td><span class="status-pill order-status-pending">Pending</span></td></tr>
+                                <tr><td>#1039</td><td>Hamza R.</td><td>Leather Briefcase</td><td>$120.00</td><td><span class="status-pill order-status-paid">Paid</span></td></tr>
+                                <tr><td>#1038</td><td>Zainab F.</td><td>Classic Leather Tote</td><td>$120.00</td><td><span class="status-pill order-status-shipped">Shipped</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ===== PRODUCTS PAGE ===== -->
+                <div class="page" id="page-products">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search products by name or category..." />
+                        <button class="btn-sm btn-gold" onclick="showToast('Add Product form opened')">+ Add Product</button>
+                    </div>
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h3>All Products (45)</h3>
+                            <span style="font-size:12px; color:#999;">Home &middot; Men & Kids &middot; Women</span>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr><th></th><th>Product Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><div class="product-thumb">&#128092;</div></td><td>Classic Leather Tote</td><td>Women</td><td>$120.00</td><td>18</td><td><span class="status-pill status-active">Active</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Edit opened')">Edit</button></td></tr>
+                                <tr><td><div class="product-thumb">&#128096;</div></td><td>Velvet Evening Bag</td><td>Women</td><td>$200.00</td><td>5</td><td><span class="status-pill status-low">Low Stock</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Edit opened')">Edit</button></td></tr>
+                                <tr><td><div class="product-thumb">&#128188;</div></td><td>Leather Briefcase</td><td>Home</td><td>$120.00</td><td>12</td><td><span class="status-pill status-active">Active</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Edit opened')">Edit</button></td></tr>
+                                <tr><td><div class="product-thumb">&#129523;</div></td><td>Weekend Duffel</td><td>Home</td><td>$85.00</td><td>0</td><td><span class="status-pill status-out">Out of Stock</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Edit opened')">Edit</button></td></tr>
+                                <tr><td><div class="product-thumb">&#128092;</div></td><td>Classic Brown Bifold</td><td>Men</td><td>$45.00</td><td>24</td><td><span class="status-pill status-active">Active</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Edit opened')">Edit</button></td></tr>
+                                <tr><td><div class="product-thumb">&#128179;</div></td><td>RFID Protected Case</td><td>Men</td><td>$40.00</td><td>3</td><td><span class="status-pill status-low">Low Stock</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Edit opened')">Edit</button></td></tr>
+                                <tr><td><div class="product-thumb">&#128092;</div></td><td>Suede Crossbody</td><td>Women</td><td>$95.00</td><td>9</td><td><span class="status-pill status-active">Active</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Edit opened')">Edit</button></td></tr>
+                                <tr><td><div class="product-thumb">&#127890;</div></td><td>Backpack Gold</td><td>Home</td><td>$70.00</td><td>15</td><td><span class="status-pill status-active">Active</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Edit opened')">Edit</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ===== ORDERS PAGE ===== -->
+                <div class="page" id="page-orders">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search by order ID or customer name..." />
+                        <button class="btn-sm btn-gold" onclick="showToast('CSV Exported!')">Export CSV</button>
+                    </div>
+                    <div class="section-card">
+                        <div class="section-header"><h3>All Orders (247)</h3></div>
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>#1042</td><td>Ayesha K.</td><td>Velvet Evening Bag</td><td>$200.00</td><td>Apr 27, 2026</td><td><span class="status-pill order-status-paid">Paid</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Order viewed')">View</button></td></tr>
+                                <tr><td>#1041</td><td>Bilal A.</td><td>Classic Brown Bifold</td><td>$45.00</td><td>Apr 26, 2026</td><td><span class="status-pill order-status-shipped">Shipped</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Order viewed')">View</button></td></tr>
+                                <tr><td>#1040</td><td>Sara M.</td><td>Luxury Clutch</td><td>$60.00</td><td>Apr 26, 2026</td><td><span class="status-pill order-status-pending">Pending</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Order viewed')">View</button></td></tr>
+                                <tr><td>#1039</td><td>Hamza R.</td><td>Leather Briefcase</td><td>$120.00</td><td>Apr 25, 2026</td><td><span class="status-pill order-status-paid">Paid</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Order viewed')">View</button></td></tr>
+                                <tr><td>#1038</td><td>Zainab F.</td><td>Classic Leather Tote</td><td>$120.00</td><td>Apr 25, 2026</td><td><span class="status-pill order-status-shipped">Shipped</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Order viewed')">View</button></td></tr>
+                                <tr><td>#1037</td><td>Omar T.</td><td>Suede Crossbody</td><td>$95.00</td><td>Apr 24, 2026</td><td><span class="status-pill order-status-paid">Paid</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Order viewed')">View</button></td></tr>
+                                <tr><td>#1036</td><td>Nadia S.</td><td>Office Pro Bag</td><td>$95.00</td><td>Apr 24, 2026</td><td><span class="status-pill order-status-pending">Pending</span></td><td><button class="btn-sm btn-dark" onclick="showToast('Order viewed')">View</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ===== CUSTOMERS PAGE ===== -->
+                <div class="page" id="page-customers">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search customers..." />
+                    </div>
+                    <div class="section-card">
+                        <div class="section-header"><h3>All Customers (1,084)</h3></div>
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Name</th><th>Email</th><th>Orders</th><th>Total Spent</th><th>Joined</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Ayesha Khan</td><td>ayesha@email.com</td><td>8</td><td>$740.00</td><td>Jan 2026</td><td><button class="btn-sm btn-dark" onclick="showToast('Customer profile opened')">View</button></td></tr>
+                                <tr><td>Bilal Ahmed</td><td>bilal@email.com</td><td>5</td><td>$320.00</td><td>Feb 2026</td><td><button class="btn-sm btn-dark" onclick="showToast('Customer profile opened')">View</button></td></tr>
+                                <tr><td>Sara Malik</td><td>sara@email.com</td><td>12</td><td>$1,240.00</td><td>Nov 2025</td><td><button class="btn-sm btn-dark" onclick="showToast('Customer profile opened')">View</button></td></tr>
+                                <tr><td>Hamza Raza</td><td>hamza@email.com</td><td>3</td><td>$280.00</td><td>Mar 2026</td><td><button class="btn-sm btn-dark" onclick="showToast('Customer profile opened')">View</button></td></tr>
+                                <tr><td>Zainab Farooq</td><td>zainab@email.com</td><td>7</td><td>$870.00</td><td>Dec 2025</td><td><button class="btn-sm btn-dark" onclick="showToast('Customer profile opened')">View</button></td></tr>
+                                <tr><td>Omar Tariq</td><td>omar@email.com</td><td>2</td><td>$165.00</td><td>Apr 2026</td><td><button class="btn-sm btn-dark" onclick="showToast('Customer profile opened')">View</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ===== SETTINGS PAGE ===== -->
+                <div class="page" id="page-settings">
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h4>Store Information</h4>
+                            <div class="setting-row">
+                                <div><div class="setting-label">Store Name</div><div class="setting-sub">Bag Store Premium</div></div>
+                                <button class="btn-sm btn-gold" onclick="showToast('Edit mode on')">Edit</button>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="setting-label">Contact Email</div><div class="setting-sub">admin@bagstore.com</div></div>
+                                <button class="btn-sm btn-gold" onclick="showToast('Edit mode on')">Edit</button>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="setting-label">Currency</div><div class="setting-sub">USD ($)</div></div>
+                                <button class="btn-sm btn-gold" onclick="showToast('Edit mode on')">Edit</button>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h4>Notifications</h4>
+                            <div class="setting-row">
+                                <div><div class="setting-label">New Order Alert</div><div class="setting-sub">Email notification</div></div>
+                                <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="setting-label">Low Stock Alert</div><div class="setting-sub">When stock &lt; 5</div></div>
+                                <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="setting-label">Newsletter</div><div class="setting-sub">New subscribers</div></div>
+                                <div class="toggle" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h4>Admin Account</h4>
+                            <div class="setting-row">
+                                <div><div class="setting-label">Username</div><div class="setting-sub">admin</div></div>
+                                <button class="btn-sm btn-gold" onclick="showToast('Edit mode on')">Edit</button>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="setting-label">Password</div><div class="setting-sub">••••••••</div></div>
+                                <button class="btn-sm btn-gold" onclick="showToast('Password change opened')">Change</button>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h4>Store Status</h4>
+                            <div class="setting-row">
+                                <div><div class="setting-label">Store Online</div><div class="setting-sub">Accept new orders</div></div>
+                                <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="setting-label">Maintenance Mode</div><div class="setting-sub">Show coming soon</div></div>
+                                <div class="toggle" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end content-area -->
+        </div><!-- end main-content -->
+    </div><!-- end admin-layout -->
+</div><!-- end admin-panel -->
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

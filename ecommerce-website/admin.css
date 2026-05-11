@@ -1,0 +1,777 @@
+/* =============================================
+   BAG STORE - ADMIN PANEL STYLESHEET
+   File: admin.css
+   Theme: Matches main website (gold #d4a373)
+   ============================================= */
+
+/* ----- 1. GLOBAL RESET & VARIABLES ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --gold:       #d4a373;
+    --gold-dark:  #bc8a5f;
+    --dark:       #1a1a1a;
+    --text:       #333333;
+    --light-bg:   #f9f6f2;
+    --white:      #ffffff;
+    --border:     #ece8e2;
+    --red:        #e74c3c;
+    --green:      #27ae60;
+    --blue:       #2980b9;
+    --sidebar-w:  220px;
+}
+
+body {
+    background: var(--light-bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ----- 2. LOGIN SCREEN ----- */
+#login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+}
+
+.login-box {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 44px 40px;
+    width: 380px;
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-logo span {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.login-logo small {
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--dark);
+    background: #fafafa;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: var(--white);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--dark);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: background 0.3s;
+    margin-top: 8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-btn:hover {
+    background: var(--gold);
+}
+
+.login-error {
+    color: var(--red);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 12px;
+    display: none;
+}
+
+.login-hint {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #999;
+}
+
+.login-hint b {
+    color: var(--gold);
+}
+
+/* ----- 3. ADMIN PANEL WRAPPER ----- */
+#admin-panel {
+    display: none;
+    min-height: 100vh;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ----- 4. SIDEBAR ----- */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--dark);
+    color: var(--white);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 24px 20px 18px;
+    border-bottom: 1px solid #2e2e2e;
+}
+
+.sidebar-brand span {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.sidebar-brand small {
+    font-size: 10px;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 12px 0;
+}
+
+.nav-section {
+    padding: 12px 20px 5px;
+    font-size: 10px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #aaa;
+    transition: background 0.2s, color 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background: #252525;
+    color: var(--white);
+}
+
+.nav-item.active {
+    background: #252525;
+    color: var(--white);
+    border-left-color: var(--gold);
+}
+
+.nav-item .icon {
+    font-size: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid #2e2e2e;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    flex-shrink: 0;
+}
+
+.admin-name {
+    font-size: 13px;
+    color: #ddd;
+    font-weight: 500;
+}
+
+.admin-role {
+    font-size: 10px;
+    color: #777;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 9px;
+    background: transparent;
+    border: 1px solid #444;
+    color: #aaa;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.logout-btn:hover {
+    background: rgba(231, 76, 60, 0.15);
+    border-color: var(--red);
+    color: var(--red);
+}
+
+/* ----- 5. MAIN CONTENT AREA ----- */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.top-bar {
+    background: var(--white);
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.badge-notif {
+    background: var(--gold);
+    color: var(--white);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.date-info {
+    font-size: 12px;
+    color: #999;
+}
+
+.content-area {
+    flex: 1;
+    padding: 28px;
+}
+
+/* ----- 6. PAGES ----- */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ----- 7. STAT CARDS ----- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.stat-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+}
+
+.stat-card.gold::after  { background: var(--gold); }
+.stat-card.green::after { background: var(--green); }
+.stat-card.blue::after  { background: var(--blue); }
+.stat-card.red::after   { background: var(--red); }
+
+.stat-label {
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.stat-sub {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+/* ----- 8. CHARTS ----- */
+.chart-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.chart-box {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 20px 22px;
+}
+
+.chart-box h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 110px;
+}
+
+.bar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+}
+
+.bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: var(--gold);
+    transition: opacity 0.3s;
+    cursor: pointer;
+}
+
+.bar:hover {
+    opacity: 0.75;
+}
+
+.bar-label {
+    font-size: 10px;
+    color: #aaa;
+}
+
+.donut-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.donut-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.donut-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.donut-name {
+    font-size: 13px;
+    color: var(--text);
+    flex: 1;
+}
+
+.donut-pct {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.donut-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+}
+
+.donut-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+}
+
+/* ----- 9. SECTION CARDS & TABLES ----- */
+.section-card {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.section-header {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    padding: 12px 18px;
+    text-align: left;
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    background: #fafafa;
+}
+
+.data-table td {
+    padding: 13px 18px;
+    font-size: 13px;
+    color: var(--text);
+    border-bottom: 1px solid #f5f5f5;
+    vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tr:hover td {
+    background: #fdf9f5;
+}
+
+/* ----- 10. BUTTONS ----- */
+.btn-sm {
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.2s, color 0.2s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.btn-gold:hover {
+    background: var(--gold-dark);
+    color: var(--white);
+}
+
+.btn-dark {
+    background: var(--dark);
+    color: var(--white);
+}
+
+.btn-dark:hover {
+    background: #333;
+}
+
+/* ----- 11. STATUS PILLS ----- */
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-active       { background: #eafaf1; color: #27ae60; }
+.status-low          { background: #fef9e7; color: #f39c12; }
+.status-out          { background: #fdf2f2; color: #e74c3c; }
+.order-status-paid   { background: #eafaf1; color: #27ae60; }
+.order-status-pending{ background: #fef9e7; color: #f39c12; }
+.order-status-shipped{ background: #eaf2fb; color: #2980b9; }
+
+/* ----- 12. PRODUCT THUMBNAIL ----- */
+.product-thumb {
+    width: 40px;
+    height: 40px;
+    background: var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* ----- 13. SEARCH BAR ----- */
+.search-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+/* ----- 14. SETTINGS ----- */
+.settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.settings-card {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 24px;
+}
+
+.settings-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f8f8f8;
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.setting-label {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.setting-sub {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 2px;
+}
+
+/* ----- 15. TOGGLE SWITCH ----- */
+.toggle {
+    width: 40px;
+    height: 22px;
+    background: #ddd;
+    border-radius: 22px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s;
+    flex-shrink: 0;
+}
+
+.toggle.on {
+    background: var(--gold);
+}
+
+.toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: var(--white);
+    border-radius: 50%;
+    transition: left 0.3s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.toggle.on::after {
+    left: 21px;
+}
+
+/* ----- 16. TOAST NOTIFICATION ----- */
+.toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--dark);
+    color: var(--white);
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 9999;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ----- 17. RESPONSIVE ----- */
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .chart-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+    .sidebar-brand span,
+    .sidebar-brand small,
+    .nav-section,
+    .nav-item span:not(.icon),
+    .admin-name,
+    .admin-role,
+    .logout-btn {
+        display: none;
+    }
+    .main-content {
+        margin-left: 60px;
+    }
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
